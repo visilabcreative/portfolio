@@ -524,24 +524,6 @@ a.card:hover,
   font-size: 13px;
   display: block;
 }
-.who {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  color: var(--mute);
-}
-.who i {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--bg);
-  font: 700 12px var(--head);
-  font-style: normal;
-}
 
 /* studi kasus */
 .case-grid .h2 {
@@ -561,8 +543,7 @@ a.card:hover,
 }
 .deliv li {
   display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 4px 16px;
+  gap: 4px;
   padding: 16px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -573,11 +554,6 @@ a.card:hover,
   grid-column: 1;
   color: var(--mute);
   font-size: 15px;
-}
-.deliv .who {
-  grid-column: 2;
-  grid-row: 1 / span 2;
-  align-self: center;
 }
 .collage {
   display: grid;
@@ -718,33 +694,6 @@ a.card:hover,
   border-radius: var(--r-card);
 }
 
-/* tim */
-.person .top {
-  display: flex;
-  gap: 18px;
-  align-items: center;
-}
-.avatar {
-  flex: none;
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: var(--blue);
-  color: #fff;
-  font: 700 28px var(--head);
-}
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.person .role {
-  color: var(--mute);
-  font-size: 15px;
-}
 .steps {
   margin: 56px 0 0;
   padding: 0;

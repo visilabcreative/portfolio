@@ -1,6 +1,6 @@
 ---
 import { getCollection } from "astro:content";
-import { contacts, waLink } from "../data/site";
+import { waLink } from "../data/site";
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
 const bundles = (await getCollection("bundles")).sort(byOrder);
@@ -86,7 +86,7 @@ const services = (await getCollection("services")).sort(byOrder);
             </div>
             <div class="tbl-foot">
               <p class="fine">
-                Dikerjakan oleh {contacts[s.contact].short}. Revisi mencakup penyesuaian hasil yang sudah disepakati, bukan
+                Revisi mencakup penyesuaian hasil yang sudah disepakati, bukan
                 halaman, fitur, atau konsep baru.
               </p>
               <a
@@ -95,7 +95,7 @@ const services = (await getCollection("services")).sort(byOrder);
                 target="_blank"
                 rel="noopener"
               >
-                Tanya {contacts[s.contact].short} soal {s.name.toLowerCase()}
+                Tanya soal {s.name.toLowerCase()}
               </a>
             </div>
           </div>

@@ -1,7 +1,6 @@
 ---
 import { Image } from "astro:assets";
 import { getCollection } from "astro:content";
-import { contacts } from "../data/site";
 
 // Semua entri dengan `showcase: osborn`, urut sesuai `order`.
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
@@ -27,10 +26,6 @@ const tiles = [...web, ...content];
             <li>
               <strong>{short(e.data.title)}</strong>
               <span>{e.data.tags.join(" · ")}</span>
-              <span class="who">
-                <i>{contacts.dev.short[0]}</i>
-                {contacts.dev.short}
-              </span>
             </li>
           ))
         }
@@ -39,10 +34,6 @@ const tiles = [...web, ...content];
             <li>
               <strong>{short(e.data.title)}</strong>
               <span>{e.data.tags.join(" · ")}</span>
-              <span class="who">
-                <i>{contacts.creative.short[0]}</i>
-                {contacts.creative.short}
-              </span>
             </li>
           ))
         }

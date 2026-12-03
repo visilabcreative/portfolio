@@ -13,13 +13,6 @@ const hero = [
   ...(await getCollection("creative", (e) => e.data.showcase === "hero")),
 ][0];
 
-// Foto tim opsional: taruh src/assets/team/dev.jpg dan creative.jpg, selain itu tampil inisial.
-const teamPhotos = import.meta.glob<{ default: ImageMetadata }>("../assets/team/*.{jpg,jpeg,png,webp}", {
-  eager: true,
-});
-const photoOf = (k: string) =>
-  Object.entries(teamPhotos).find(([p]) => p.split("/").pop()!.startsWith(k + "."))?.[1].default;
-
 const clients = ["Osborn Mobilitas", "Samurai Official Store", "Pertamina Enduro", "Macnesia", "SKIPPY® Dapur"];
 
 const services = [
@@ -28,21 +21,18 @@ const services = [
     items: ["Landing page & company profile", "Katalog produk dengan tombol WhatsApp", "Dashboard, kasir, dan API"],
     from: "Rp500.000",
     tab: "Website",
-    who: "dev" as const,
   },
   {
     title: "Desain & media sosial",
     items: ["Desain feed & story highlight", "Infografis dan materi kampanye", "Logo & panduan visual sederhana"],
     from: "Rp100.000",
     tab: "Desain",
-    who: "creative" as const,
   },
   {
     title: "Video & foto",
     items: ["Editing Reels, TikTok & YouTube", "Video promosi dengan motion text", "Foto dan video produk"],
     from: "Rp100.000",
     tab: "Video",
-    who: "creative" as const,
   },
 ];
 
@@ -126,15 +116,15 @@ const jsonLd = [
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow" data-enter style="--d: 0s">Studio digital · Hasan & Kevin</p>
+            <p class="eyebrow" data-enter style="--d: 0s">Studio digital · Website, desain, video</p>
             <h1>
               <span class="line" style="--i: 0"><span>Website &amp; konten</span></span><span class="line" style="--i: 1"
                 ><span>untuk bisnis yang</span></span
               ><span class="line" style="--i: 2"><span>ingin tampil serius.</span></span>
             </h1>
             <p class="lead" data-enter style="--d: 0.45s">
-              Hasan membangun website dan sistemnya, Kevin menggarap desain, video, dan foto. Satu tim untuk tampilan bisnis
-              Anda di web dan media sosial, dan Anda bicara langsung dengan yang mengerjakan.
+              Website, sistem, desain, video, dan foto dari satu tim kecil. Tampilan bisnis Anda di web dan media sosial
+              digarap bersama, dan Anda bicara langsung dengan yang mengerjakan.
             </p>
             <div class="cta" data-enter style="--d: 0.55s">
               <a class="btn" href="#kontak" data-wa-pick="">Konsultasi via WhatsApp</a>
@@ -208,10 +198,6 @@ const jsonLd = [
                       <small>Mulai dari</small>
                       <b>{s.from}</b>
                     </div>
-                    <span class="who">
-                      <i>{contacts[s.who].short[0]}</i>
-                      {contacts[s.who].short}
-                    </span>
                   </div>
                   <a class="link" href="#harga" data-open-tab={s.tab}>
                     Lihat harga {s.title.toLowerCase()} →
@@ -228,45 +214,14 @@ const jsonLd = [
 
     <Work />
 
-    <section id="tim" class="dark">
+    <section id="cara-kerja" class="dark">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head" style="margin-bottom: 0">
           <div>
-            <p class="eyebrow">Tim</p>
-            <h2 class="h2">Dua orang yang mengerjakan proyek Anda</h2>
-            <p class="lead">Tidak ada perantara. Brief Anda dibaca dan dikerjakan oleh orang yang sama.</p>
+            <p class="eyebrow">Cara kerja</p>
+            <h2 class="h2">Tiga langkah dari brief sampai jadi</h2>
+            <p class="lead">Tanpa perantara. Brief Anda dibaca dan dikerjakan oleh orang yang sama.</p>
           </div>
-        </div>
-        <div class="grid-2">
-          {
-            contactKeys.map((k) => {
-              const c = contacts[k];
-              const photo = photoOf(k);
-              return (
-                <article class="card person">
-                  <div class="pad">
-                    <div class="top">
-                      <div class="avatar">
-                        {photo ? <Image src={photo} alt={`Foto ${c.name}`} width={152} height={152} /> : <span aria-hidden="true">{c.short[0]}</span>}
-                      </div>
-                      <div>
-                        <h3>{c.name}</h3>
-                        <p class="role">{c.role}</p>
-                      </div>
-                    </div>
-                    <div class="tags">
-                      {c.skills.map((x) => (
-                        <span>{x}</span>
-                      ))}
-                    </div>
-                    <a class="btn ghost" style="align-self:start;margin-top:8px" href={waLink(k)} target="_blank" rel="noopener">
-                      Chat dengan {c.short}
-                    </a>
-                  </div>
-                </article>
-              );
-            })
-          }
         </div>
         <ol class="steps">
           {

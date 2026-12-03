@@ -40,8 +40,6 @@ Tampilkan di tempat khusus (opsional, field `showcase`):
 - `showcase: osborn` — masuk studi kasus Osborn.
 Project dengan `showcase` tidak diulang di grid "Karya pilihan lainnya".
 
-Foto tim: taruh `src/assets/team/dev.jpg` (Hasan) dan `src/assets/team/creative.jpg` (Kevin), format persegi. Tanpa file itu, yang tampil inisial.
-
 Teks hero, layanan, langkah kerja, dan FAQ ada di bagian atas `src/pages/index.astro`. FAQ otomatis ikut ke data terstruktur Google.
 
 Gambar share (`public/og-image.png`, 1200×630) dan ikon (`public/apple-touch-icon.png`) dibuat dari screenshot. Ganti kalau hero berubah.
