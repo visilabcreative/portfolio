@@ -1,0 +1,13 @@
+name: "Desain"
+contact: creative
+order: 20
+rows:
+  - name: "Starter"
+    price: "Rp100.000"
+    includes: "2 desain statis, satu format platform, 1 revisi minor."
+  - name: "Growth"
+    price: "Rp300.000"
+    includes: "8 desain statis dengan visual konsisten, 2 revisi minor."
+  - name: "Professional"
+    price: "Rp850.000"
+    includes: "Semua layanan Growth, ditambah logo sederhana, palet warna, tipografi, panduan visual singkat, dan 2 revisi minor."

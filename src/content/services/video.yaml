@@ -1,0 +1,13 @@
+name: "Video"
+contact: creative
+order: 30
+rows:
+  - name: "Short Video"
+    price: "Rp100.000"
+    includes: "1 video hingga 30 detik, cut dasar, musik, subtitle, 1 revisi minor."
+  - name: "Content Video"
+    price: "Rp300.000"
+    includes: "1 video hingga 60 detik, subtitle, transisi, motion text, 2 revisi minor."
+  - name: "Promotional Video"
+    price: "Rp1.000.000"
+    includes: "1 video hingga 2 menit, storytelling dasar, motion graphics sederhana, 2 revisi minor."

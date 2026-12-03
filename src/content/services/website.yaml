@@ -1,0 +1,16 @@
+name: "Website"
+contact: dev
+order: 10
+rows:
+  - name: "Promosi & landing page"
+    price: "Rp500.000–1.500.000"
+    includes: "1 sampai beberapa section, CTA, WhatsApp, responsif. Estimasi 3–10 hari."
+  - name: "Company profile"
+    price: "Rp1.000.000–2.500.000"
+    includes: "3 sampai 7 halaman, formulir kontak, SEO dasar di paket tertinggi. Estimasi 5–14 hari."
+  - name: "Portfolio pribadi"
+    price: "Rp500.000–1.500.000"
+    includes: "Profil, skill, karya pilihan, dan kontak. Estimasi 3–10 hari."
+  - name: "Katalog produk"
+    price: "Rp750.000–2.000.000"
+    includes: "10 sampai 50 produk, kategori, dan tombol pesan WhatsApp. Estimasi 5–14 hari."

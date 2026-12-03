@@ -1,0 +1,13 @@
+name: "Digital marketing"
+contact: creative
+order: 50
+rows:
+  - name: "Starter"
+    price: "Rp500.000"
+    includes: "Audit kehadiran digital dan rekomendasi satu area optimasi."
+  - name: "Growth"
+    price: "Rp1.000.000"
+    includes: "Audit dan strategi, SEO on-page hingga 5 halaman atau setup satu kampanye iklan."
+  - name: "Professional"
+    price: "Rp2.000.000"
+    includes: "Strategi menyeluruh, setup kampanye di satu platform, laporan awal."

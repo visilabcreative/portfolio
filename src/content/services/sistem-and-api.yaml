@@ -1,0 +1,16 @@
+name: "Sistem & API"
+contact: dev
+order: 60
+rows:
+  - name: "API & Backend Starter"
+    price: "Mulai Rp750.000"
+    includes: "Satu endpoint API sederhana atau satu integrasi layanan."
+  - name: "Dashboard & CRUD"
+    price: "Mulai Rp1.500.000"
+    includes: "Satu modul pengelolaan data dengan database."
+  - name: "Custom Web Application"
+    price: "Mulai Rp3.500.000"
+    includes: "Satu fitur atau modul custom sesuai spesifikasi yang disepakati."
+  - name: "Maintenance & integrasi API"
+    price: "Sesuai kebutuhan"
+    includes: "Perbaikan minor, pemeliharaan, integrasi API, peningkatan fitur."

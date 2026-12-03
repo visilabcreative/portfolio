@@ -1,0 +1,100 @@
+---
+import { getCollection } from "astro:content";
+import { contacts, waLink } from "../data/site";
+
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const bundles = (await getCollection("bundles")).sort(byOrder);
+const services = (await getCollection("services")).sort(byOrder);
+---
+
+<section id="paket" class="light">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h2 class="h2 rv">Paket &amp; harga</h2>
+        <p class="lead rv">Harga awal indikatif. Nominal final ditetapkan setelah brief Anda kami tinjau.</p>
+      </div>
+    </div>
+    <div class="bundles">
+      {
+        bundles.map(({ data: p }, i) => {
+          const text = `Halo VisiLab, saya tertarik dengan paket ${p.name}`;
+          return (
+            <div class:list={["bundle rv", { feat: p.featured }]} style={`--d:${i * 0.1}s`}>
+              <h3>{p.name}</h3>
+              <div class="price">{p.price}</div>
+              <ul>
+                {p.items.map((x) => (
+                  <li>{x}</li>
+                ))}
+              </ul>
+              <div class="note">Belum termasuk domain, hosting, dan biaya pihak ketiga.</div>
+              {p.contact ? (
+                <a class:list={["btn", { ghost: !p.featured }]} href={waLink(p.contact, text)} target="_blank" rel="noopener">
+                  Tanya paket ini
+                </a>
+              ) : (
+                <a class:list={["btn", { ghost: !p.featured }]} href="#" data-wa-pick={text}>
+                  Tanya paket ini
+                </a>
+              )}
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div data-tabs>
+      <div class="head" style="margin-bottom: 0">
+        <h3 style="font-size: 28px">Layanan satuan</h3>
+        <div class="chips">
+          {
+            services.map(({ data: s }, i) => (
+              <button type="button" class="chip" data-tab={s.name} aria-pressed={i === 0 ? "true" : "false"}>
+                {s.name}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      {
+        services.map(({ data: s }, i) => (
+          <div class="scroll" data-panel={s.name} hidden={i !== 0}>
+            <a
+              class="btn ghost"
+              href={waLink(s.contact, `Halo VisiLab, saya ingin tanya layanan ${s.name}`)}
+              target="_blank"
+              rel="noopener"
+              style="margin-top: 18px"
+            >
+              Tanya layanan {s.name} ({contacts[s.contact].name})
+            </a>
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Layanan</th>
+                  <th>Harga</th>
+                  <th>Termasuk</th>
+                </tr>
+              </thead>
+              <tbody>
+                {s.rows.map((r, j) => (
+                  <tr style={`animation-delay:${j * 0.07}s`}>
+                    <td>{r.name}</td>
+                    <td>{r.price}</td>
+                    <td>{r.includes}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+    </div>
+    <p class="fine">
+      Domain, hosting, email bisnis, plugin berbayar, aset stok, biaya iklan, dan layanan pihak ketiga tidak termasuk
+      kecuali tertulis di paket. Revisi mencakup penyesuaian pada hasil yang sudah disepakati, bukan penambahan halaman,
+      fitur, atau konsep baru. Kami tidak menjanjikan angka penjualan, followers, atau peringkat pencarian.
+    </p>
+  </div>
+</section>

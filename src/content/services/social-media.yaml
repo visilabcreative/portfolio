@@ -1,0 +1,13 @@
+name: "Social media"
+contact: creative
+order: 40
+rows:
+  - name: "Starter Design"
+    price: "Mulai dari Rp350.000"
+    includes: "3 desain statis, 3 story highlights, 1 revisi minor."
+  - name: "Social Media Pack"
+    price: "Mulai dari Rp750.000"
+    includes: "9 design statis konsisten, 3 story highlights, 2 short infografis, 6 story highlight, 2 revisi minor, 1 revisi major."
+  - name: "Customize"
+    price: "Sesuai kebutuhan"
+    includes: "Full konsultasi & kostumisasi sesuai kebutuhan design dan keperluan sosial media serta branding perusahaan tanpa batas."

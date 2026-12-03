@@ -1,0 +1,168 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProjectSection from "../components/ProjectSection.astro";
+import Pricing from "../components/Pricing.astro";
+import { contacts, contactKeys, email, instagram, waLink } from "../data/site";
+
+const panels = [
+  { small: "Technology", title: "Code", items: ["Web development", "Mobile development", "Dashboard, sistem, dan API"] },
+  { small: "Creative", title: "Create", items: ["Desain grafis dan branding", "Editing Reels, TikTok, dan video promosi", "Social media"] },
+  { small: "Visual", title: "Capture", items: ["Videografi produk, event, dan profil", "Fotografi produk dan brand"] },
+];
+const marquee = "Website<b></b>Mobile app<b></b>Editing<b></b>Videografi<b></b>Fotografi<b></b>".repeat(8);
+const links = [
+  ...contactKeys.map((k) => ({ label: `WhatsApp · ${contacts[k].name}`, sub: contacts[k].role, href: waLink(k) })),
+  { label: "Instagram", sub: `@${instagram}`, href: `https://instagram.com/${instagram}` },
+  { label: "Email", sub: email, href: `mailto:${email}` },
+];
+---
+
+<Layout>
+  <div id="prog"></div>
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 48 48">
+      <rect fill="#fff" width="48" height="48" rx="11"></rect>
+      <polygon fill="#16181D" points="11,14 19,14 24,25 29,14 37,14 24,37"></polygon>
+      <polygon fill="#3D5AFE" points="19.8,29.5 28.2,29.5 24,37"></polygon>
+    </symbol>
+  </svg>
+
+  <header id="hd">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="VisiLab"><svg><use href="#logo"></use></svg>VISI<span>LAB</span></a>
+      <nav>
+        <a href="#layanan">Layanan</a><a href="#dev">Web &amp; mobile</a><a href="#creative">Foto &amp; video</a><a
+          href="#paket">Paket</a
+        ><a class="btn" href="#" data-wa-pick="">Mulai proyek</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero" id="hero">
+      <div class="wrap">
+        <div>
+          <h1>
+            <span class="line" style="--i: 0"><span>Dari visi</span></span><span class="line" style="--i: 1"
+              ><span>menjadi karya</span></span
+            ><span class="line" style="--i: 2"><span>digital<i class="dot"></i></span></span>
+          </h1>
+          <p class="sub">
+            Website, aplikasi mobile, editing, video, dan foto dari satu studio kreatif teknologi. Anda bicara langsung
+            dengan orang yang mengerjakan.
+          </p>
+          <div class="cta">
+            <a class="btn" href="#" data-wa-pick="">Mulai proyek</a><a class="btn ghost" href="#paket"
+              >Lihat paket &amp; harga</a
+            >
+          </div>
+        </div>
+        <div class="view" id="view">
+          <div class="v">
+            <svg viewBox="0 0 48 48" role="img" aria-label="Simbol VisiLab">
+              <polygon fill="#F1F2F4" points="11,14 19,14 24,25 29,14 37,14 24,37"></polygon>
+              <polygon class="tip" fill="#3D5AFE" points="19.8,29.5 28.2,29.5 24,37"></polygon>
+            </svg>
+          </div>
+          <div class="vf"></div>
+          <div class="hud a"><span class="rec">●</span> REC</div>
+          <div class="hud b" id="tc">00:00:00:00</div>
+          <div class="hud c"><span id="type"></span><i class="caret"></i></div>
+          <div class="hud d">VISILAB</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mq" aria-hidden="true"><div set:html={marquee} /></div>
+
+    <section id="layanan">
+      <div class="wrap">
+        <div class="head">
+          <div>
+            <h2 class="h2 rv">Code. Create. Capture.</h2>
+            <p class="lead rv">Lima keahlian di bawah tiga sudut pandang. Arahkan kursor untuk membuka.</p>
+          </div>
+        </div>
+        <div class="panels">
+          {
+            panels.map((p, i) => (
+              <div class="panel rv" tabindex="0" style={`--d:${i * 0.1}s`}>
+                <div>
+                  <small>{p.small}</small>
+                  <h3>{p.title}</h3>
+                </div>
+                <ul>
+                  {p.items.map((x) => (
+                    <li>{x}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <ProjectSection
+      kind="dev"
+      title="Web &amp; mobile"
+      lead="Website, aplikasi, dan sistem yang kami bangun."
+      cta="Diskusi proyek web"
+      waText="Halo, saya mau diskusi proyek web/mobile"
+    />
+    <ProjectSection
+      kind="creative"
+      title="Editing, video &amp; foto"
+      lead="Karya visual: desain, editing, videografi, dan fotografi."
+      cta="Diskusi proyek kreatif"
+      waText="Halo, saya mau diskusi proyek desain/video/foto"
+    />
+
+    <Pricing />
+
+    <section id="kontak" class="cta-sec">
+      <div class="wrap">
+        <h2 class="rv">Punya visi? Jadikan karya.</h2>
+        <p class="rv">Kirim brief singkat lewat WhatsApp. Kami balas dengan opsi paket yang cocok.</p>
+        <div class="links">
+          {
+            links.map((l) => (
+              <a href={l.href} {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener" })}>
+                <strong>{l.label}</strong>
+                <span>{l.sub}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div>© {new Date().getFullYear()} VisiLab. Code, create, capture.</div>
+      <div>Technology · Creative · Visual</div>
+    </div>
+  </footer>
+
+  <dialog id="pick">
+    <div class="pick-in">
+      <h3>Mau chat dengan siapa?</h3>
+      <div id="pick-list">
+        {
+          contactKeys.map((k) => (
+            <a class="opt" href={waLink(k)} target="_blank" rel="noopener" data-number={contacts[k].number}>
+              <strong>{contacts[k].name}</strong>
+              <span>{contacts[k].role}</span>
+            </a>
+          ))
+        }
+      </div>
+      <button type="button" class="chip" data-close>Batal</button>
+    </div>
+  </dialog>
+</Layout>
+
+<script>
+  import "../scripts/main";
+</script>
