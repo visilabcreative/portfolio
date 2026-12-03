@@ -25,7 +25,7 @@ export const meta = {
   name: "VisiLab",
   title: "VisiLab — Jasa Website, Desain & Video untuk Bisnis",
   description:
-    "Studio digital dua orang: pembuatan website, desain feed Instagram, editing video, dan foto produk untuk UMKM dan brand. Website mulai Rp500.000, desain mulai Rp100.000.",
+    "Studio digital untuk pembuatan website, desain feed Instagram, editing video, dan foto produk bagi UMKM dan brand. Website mulai Rp500.000, desain mulai Rp100.000.",
 };
 
 export const email = "visilab.creative@gmail.com";
