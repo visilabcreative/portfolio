@@ -1,0 +1,43 @@
+---
+import { getCollection } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+// Grid hanya memuat karya yang belum tampil di hero / studi kasus.
+const pick = async (c: "dev" | "creative") =>
+  (await getCollection(c, (e) => !e.data.showcase)).sort(
+    (a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title),
+  );
+const items = [
+  ...(await pick("dev")).map((entry) => ({ entry, group: "web" as const })),
+  ...(await pick("creative")).map((entry) => ({ entry, group: "konten" as const })),
+];
+const filters = [
+  ["semua", "Semua"],
+  ["web", "Website & aplikasi"],
+  ["konten", "Desain, video & foto"],
+] as const;
+---
+
+<section id="karya" class="work" data-filter-root>
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="eyebrow">Karya</p>
+        <h2 class="h2">Karya pilihan lainnya</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Saring karya">
+        {
+          filters.map(([k, label], i) => (
+            <button type="button" class="chip" data-filter={k} aria-pressed={i === 0 ? "true" : "false"}>
+              {label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+    <div class="grid-3">
+      {items.map(({ entry, group }) => <ProjectCard entry={entry} group={group} />)}
+      <p class="empty" hidden>Belum ada karya di kategori ini.</p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,63 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import { contacts } from "../data/site";
+
+// Semua entri dengan `showcase: osborn`, urut sesuai `order`.
+const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
+const web = (await getCollection("dev", (e) => e.data.showcase === "osborn")).sort(byOrder);
+const content = (await getCollection("creative", (e) => e.data.showcase === "osborn")).sort(byOrder);
+const short = (t: string) => t.split(" — ")[1] ?? t;
+const layout = ["half", "half", "third", "third", "third"];
+const tiles = [...web, ...content];
+---
+
+<section id="studi-kasus" class="dark">
+  <div class="wrap case-grid">
+    <div>
+      <p class="eyebrow">Studi kasus</p>
+      <h2 class="h2">Osborn Mobilitas: website, sistem, dan kontennya dari satu tim</h2>
+      <p class="lead">
+        Osborn menyewakan mobil di Jakarta. Kami membangun situs pemesanan dan dashboard armadanya, lalu mengelola konten
+        Instagram, TikTok, dan YouTube-nya, jadi tampilan brand di web dan media sosial tetap satu suara.
+      </p>
+      <ul class="deliv">
+        {
+          web.map((e) => (
+            <li>
+              <strong>{short(e.data.title)}</strong>
+              <span>{e.data.tags.join(" · ")}</span>
+              <span class="who">
+                <i>{contacts.dev.short[0]}</i>
+                {contacts.dev.short}
+              </span>
+            </li>
+          ))
+        }
+        {
+          content.map((e) => (
+            <li>
+              <strong>{short(e.data.title)}</strong>
+              <span>{e.data.tags.join(" · ")}</span>
+              <span class="who">
+                <i>{contacts.creative.short[0]}</i>
+                {contacts.creative.short}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="collage">
+      {
+        tiles.map((e, i) =>
+          e.data.image ? (
+            <div class:list={["tile", layout[i] ?? "third"]}>
+              <Image src={e.data.image} alt={e.data.title} widths={[360, 720]} sizes="(max-width: 900px) 50vw, 340px" />
+            </div>
+          ) : null,
+        )
+      }
+    </div>
+  </div>
+</section>

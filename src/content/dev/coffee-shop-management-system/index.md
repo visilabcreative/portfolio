@@ -1,10 +1,10 @@
 ---
 title: "Coffee Shop Management System"
 category: "Web"
-label: "Concept Project"
+label: "Konsep"
 tags: ["Dashboard", "Inventory Management", "Sales Analytics"]
 image: ./cover.png
 order: 10
 ---
 
-A coffee shop management system for managing products and inventory, creating recipes, and monitoring sales performance through an intuitive admin dashboard.
+Sistem manajemen kedai kopi: kelola produk dan stok, susun resep, dan pantau penjualan dari satu dashboard admin.

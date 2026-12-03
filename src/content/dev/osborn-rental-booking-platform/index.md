@@ -1,10 +1,11 @@
 ---
 title: "Osborn Rental — Booking Platform"
 category: "Web"
-label: "Professional Project"
+label: "Proyek klien"
 tags: ["SSR", "SEO", "Online Booking"]
 image: ./cover.png
 order: 50
+showcase: osborn
 ---
 
-An SEO-optimized vehicle rental platform powered by server-side rendering (SSR), featuring real-time fleet availability search and synchronized booking workflows for a seamless customer experience.
+Situs sewa mobil dengan server-side rendering untuk SEO, cek ketersediaan armada secara real-time, dan alur pemesanan yang tersinkron.

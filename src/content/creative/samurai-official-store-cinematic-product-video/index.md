@@ -1,10 +1,10 @@
 ---
 title: "Samurai Official Store — Cinematic Product Video"
 category: "Video"
-label: "Professional Project"
+label: "Proyek klien"
 tags: ["Cinematic", "Product Video", "Promo"]
 image: ./cover.png
 order: 50
 ---
 
-Cinematic promo video for a motorcycle product line (Vario 125).
+Video promosi sinematik untuk lini produk motor Vario 125.

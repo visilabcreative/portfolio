@@ -1,24 +1,105 @@
 ---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
-import ProjectSection from "../components/ProjectSection.astro";
+import CaseStudy from "../components/CaseStudy.astro";
+import Work from "../components/Work.astro";
 import Pricing from "../components/Pricing.astro";
-import { contacts, contactKeys, email, instagram, waLink } from "../data/site";
+import { contacts, contactKeys, email, instagram, meta, waLink } from "../data/site";
 
-const panels = [
-  { small: "Technology", title: "Code", items: ["Web development", "Mobile development", "Dashboard, sistem, dan API"] },
-  { small: "Creative", title: "Create", items: ["Desain grafis dan branding", "Editing Reels, TikTok, dan video promosi", "Social media"] },
-  { small: "Visual", title: "Capture", items: ["Videografi produk, event, dan profil", "Fotografi produk dan brand"] },
+// Karya besar di hero: entri dengan `showcase: hero`.
+const hero = [
+  ...(await getCollection("dev", (e) => e.data.showcase === "hero")),
+  ...(await getCollection("creative", (e) => e.data.showcase === "hero")),
+][0];
+
+// Foto tim opsional: taruh src/assets/team/dev.jpg dan creative.jpg, selain itu tampil inisial.
+const teamPhotos = import.meta.glob<{ default: ImageMetadata }>("../assets/team/*.{jpg,jpeg,png,webp}", {
+  eager: true,
+});
+const photoOf = (k: string) =>
+  Object.entries(teamPhotos).find(([p]) => p.split("/").pop()!.startsWith(k + "."))?.[1].default;
+
+const clients = ["Osborn Mobilitas", "Samurai Official Store", "Pertamina Enduro", "Macnesia", "SKIPPY® Dapur"];
+
+const services = [
+  {
+    title: "Website & sistem",
+    items: ["Landing page & company profile", "Katalog produk dengan tombol WhatsApp", "Dashboard, kasir, dan API"],
+    from: "Rp500.000",
+    tab: "Website",
+    who: "dev" as const,
+  },
+  {
+    title: "Desain & media sosial",
+    items: ["Desain feed & story highlight", "Infografis dan materi kampanye", "Logo & panduan visual sederhana"],
+    from: "Rp100.000",
+    tab: "Desain",
+    who: "creative" as const,
+  },
+  {
+    title: "Video & foto",
+    items: ["Editing Reels, TikTok & YouTube", "Video promosi dengan motion text", "Foto dan video produk"],
+    from: "Rp100.000",
+    tab: "Video",
+    who: "creative" as const,
+  },
 ];
-const marquee = "Website<b></b>Mobile app<b></b>Editing<b></b>Videografi<b></b>Fotografi<b></b>".repeat(8);
-const links = [
-  ...contactKeys.map((k) => ({ label: `WhatsApp · ${contacts[k].name}`, sub: contacts[k].role, href: waLink(k) })),
-  { label: "Instagram", sub: `@${instagram}`, href: `https://instagram.com/${instagram}` },
-  { label: "Email", sub: email, href: `mailto:${email}` },
+
+const steps = [
+  ["Kirim brief lewat WhatsApp", "Ceritakan bisnis Anda, apa yang dibutuhkan, dan contoh yang Anda suka."],
+  ["Terima opsi paket", "Kami balas dengan paket yang cocok, harga final, dan estimasi waktu."],
+  ["Dikerjakan dan direvisi", "Anda memantau langsung dengan yang mengerjakan, revisi sesuai paket."],
+];
+
+const faq = [
+  [
+    "Apakah harga sudah termasuk domain dan hosting?",
+    "Belum. Domain, hosting, email bisnis, plugin berbayar, aset stok, dan biaya iklan dihitung terpisah, kecuali tertulis di paket.",
+  ],
+  [
+    "Berapa lama pembuatan website?",
+    "Landing page sekitar 3–10 hari, company profile 5–14 hari, katalog produk 5–14 hari. Estimasi pasti kami kirim setelah membaca brief.",
+  ],
+  [
+    "Revisi apa saja yang termasuk?",
+    "Penyesuaian pada hasil yang sudah disepakati, dengan jumlah sesuai paket. Halaman, fitur, atau konsep baru dihitung sebagai pekerjaan tambahan.",
+  ],
+  [
+    "Bisa pesan desain atau video saja, tanpa website?",
+    "Bisa. Setiap layanan dijual satuan; lihat tab Desain, Video, dan Social media di bagian harga.",
+  ],
+  [
+    "Apakah ada jaminan penjualan atau followers?",
+    "Tidak. Kami tidak menjanjikan angka penjualan, followers, atau peringkat pencarian. Yang kami jamin adalah hasil kerja sesuai brief yang disepakati.",
+  ],
+];
+
+const site = Astro.site!.href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: meta.name,
+    url: site,
+    description: meta.description,
+    image: new URL("/og-image.png", site).href,
+    logo: new URL("/apple-touch-icon.png", site).href,
+    email,
+    areaServed: { "@type": "Country", name: "Indonesia" },
+    priceRange: "Rp100.000 – Rp8.950.000",
+    sameAs: [`https://instagram.com/${instagram}`],
+    knowsAbout: ["Pembuatan website", "Desain media sosial", "Editing video", "Fotografi produk"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  },
 ];
 ---
 
-<Layout>
-  <div id="prog"></div>
+<Layout jsonLd={jsonLd}>
   <svg width="0" height="0" style="position: absolute" aria-hidden="true">
     <symbol id="logo" viewBox="0 0 48 48">
       <rect fill="#fff" width="48" height="48" rx="11"></rect>
@@ -27,127 +108,237 @@ const links = [
     </symbol>
   </svg>
 
-  <header id="hd">
+  <header class="site-head" id="hd">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="VisiLab"><svg><use href="#logo"></use></svg>VISI<span>LAB</span></a>
-      <nav>
-        <a href="#layanan">Layanan</a><a href="#dev">Web &amp; mobile</a><a href="#creative">Foto &amp; video</a><a
-          href="#paket">Paket</a
-        ><a class="btn" href="#" data-wa-pick="">Mulai proyek</a>
+      <a class="brand" href="#main" aria-label="VisiLab, ke atas"><svg aria-hidden="true"><use href="#logo"></use></svg>VISI<span>LAB</span></a>
+      <nav aria-label="Utama">
+        <a href="#layanan">Layanan</a>
+        <a href="#karya">Karya</a>
+        <a href="#harga">Harga</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="#kontak" data-wa-pick="">Chat WhatsApp</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <div class="hero" id="hero">
+  <main id="main">
+    <section class="hero dark" id="top">
       <div class="wrap">
-        <div>
-          <h1>
-            <span class="line" style="--i: 0"><span>Dari visi</span></span><span class="line" style="--i: 1"
-              ><span>menjadi karya</span></span
-            ><span class="line" style="--i: 2"><span>digital<i class="dot"></i></span></span>
-          </h1>
-          <p class="sub">
-            Website, aplikasi mobile, editing, video, dan foto dari satu studio kreatif teknologi. Anda bicara langsung
-            dengan orang yang mengerjakan.
-          </p>
-          <div class="cta">
-            <a class="btn" href="#" data-wa-pick="">Mulai proyek</a><a class="btn ghost" href="#paket"
-              >Lihat paket &amp; harga</a
-            >
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow" data-enter style="--d: 0s">Studio digital · Hasan & Kevin</p>
+            <h1>
+              <span class="line" style="--i: 0"><span>Website &amp; konten</span></span><span class="line" style="--i: 1"
+                ><span>untuk bisnis yang</span></span
+              ><span class="line" style="--i: 2"><span>ingin tampil serius.</span></span>
+            </h1>
+            <p class="lead" data-enter style="--d: 0.45s">
+              Hasan membangun website dan sistemnya, Kevin menggarap desain, video, dan foto. Satu tim untuk tampilan bisnis
+              Anda di web dan media sosial, dan Anda bicara langsung dengan yang mengerjakan.
+            </p>
+            <div class="cta" data-enter style="--d: 0.55s">
+              <a class="btn" href="#kontak" data-wa-pick="">Konsultasi via WhatsApp</a>
+              <a class="btn ghost" href="#harga">Lihat paket harga</a>
+            </div>
+            <ul class="facts" data-enter style="--d: 0.65s">
+              <li>Website mulai <b>Rp500.000</b></li>
+              <li>Desain mulai <b>Rp100.000</b></li>
+              <li>Video mulai <b>Rp100.000</b></li>
+            </ul>
           </div>
+          {
+            hero?.data.image && (
+              <a
+                class="shot"
+                href={hero.data.link ?? "#karya"}
+                target={hero.data.link ? "_blank" : undefined}
+                rel={hero.data.link ? "noopener" : undefined}
+                aria-label={`Buka ${hero.data.title}`}
+                data-enter
+                style="--d: 0.3s"
+              >
+                <div class="frame">
+                  <Image
+                    src={hero.data.image}
+                    alt={hero.data.title}
+                    widths={[560, 900, 1200]}
+                    sizes="(max-width: 900px) 100vw, 560px"
+                    loading="eager"
+                    fetchpriority="high"
+                  />
+                </div>
+                <div class="vf"></div>
+                <div class="hud a" aria-hidden="true"><span class="rec">●</span> REC</div>
+                <div class="hud b" id="tc" aria-hidden="true">00:00:00:00</div>
+                <div class="hud c" aria-hidden="true">VISILAB</div>
+              </a>
+            )
+          }
         </div>
-        <div class="view" id="view">
-          <div class="v">
-            <svg viewBox="0 0 48 48" role="img" aria-label="Simbol VisiLab">
-              <polygon fill="#F1F2F4" points="11,14 19,14 24,25 29,14 37,14 24,37"></polygon>
-              <polygon class="tip" fill="#3D5AFE" points="19.8,29.5 28.2,29.5 24,37"></polygon>
-            </svg>
-          </div>
-          <div class="vf"></div>
-          <div class="hud a"><span class="rec">●</span> REC</div>
-          <div class="hud b" id="tc">00:00:00:00</div>
-          <div class="hud c"><span id="type"></span><i class="caret"></i></div>
-          <div class="hud d">VISILAB</div>
+        <div class="clients" data-enter style="--d: 0.8s">
+          <span>Pernah menangani</span>
+          <ul>{clients.map((c) => <li>{c}</li>)}</ul>
         </div>
       </div>
-    </div>
-
-    <div class="mq" aria-hidden="true"><div set:html={marquee} /></div>
+    </section>
 
     <section id="layanan">
       <div class="wrap">
-        <div class="head">
+        <div class="sec-head">
           <div>
-            <h2 class="h2 rv">Code. Create. Capture.</h2>
-            <p class="lead rv">Lima keahlian di bawah tiga sudut pandang. Arahkan kursor untuk membuka.</p>
+            <p class="eyebrow">Layanan</p>
+            <h2 class="h2">Tiga layanan, dikerjakan dua orang</h2>
+            <p class="lead">Pesan satu layanan saja, atau gabungkan semuanya dalam satu paket.</p>
           </div>
         </div>
-        <div class="panels">
+        <div class="grid-3">
           {
-            panels.map((p, i) => (
-              <div class="panel rv" tabindex="0" style={`--d:${i * 0.1}s`}>
-                <div>
-                  <small>{p.small}</small>
-                  <h3>{p.title}</h3>
+            services.map((s, i) => (
+              <article class="card svc">
+                <div class="pad">
+                  <span class="num">0{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <ul>
+                    {s.items.map((x) => (
+                      <li>{x}</li>
+                    ))}
+                  </ul>
+                  <div class="from">
+                    <div>
+                      <small>Mulai dari</small>
+                      <b>{s.from}</b>
+                    </div>
+                    <span class="who">
+                      <i>{contacts[s.who].short[0]}</i>
+                      {contacts[s.who].short}
+                    </span>
+                  </div>
+                  <a class="link" href="#harga" data-open-tab={s.tab}>
+                    Lihat harga {s.title.toLowerCase()} →
+                  </a>
                 </div>
-                <ul>
-                  {p.items.map((x) => (
-                    <li>{x}</li>
-                  ))}
-                </ul>
-              </div>
+              </article>
             ))
           }
         </div>
       </div>
     </section>
 
-    <ProjectSection
-      kind="dev"
-      title="Web &amp; mobile"
-      lead="Website, aplikasi, dan sistem yang kami bangun."
-      cta="Diskusi proyek web"
-      waText="Halo, saya mau diskusi proyek web/mobile"
-    />
-    <ProjectSection
-      kind="creative"
-      title="Editing, video &amp; foto"
-      lead="Karya visual: desain, editing, videografi, dan fotografi."
-      cta="Diskusi proyek kreatif"
-      waText="Halo, saya mau diskusi proyek desain/video/foto"
-    />
+    <CaseStudy />
+
+    <Work />
+
+    <section id="tim" class="dark">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">Tim</p>
+            <h2 class="h2">Dua orang yang mengerjakan proyek Anda</h2>
+            <p class="lead">Tidak ada perantara. Brief Anda dibaca dan dikerjakan oleh orang yang sama.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          {
+            contactKeys.map((k) => {
+              const c = contacts[k];
+              const photo = photoOf(k);
+              return (
+                <article class="card person">
+                  <div class="pad">
+                    <div class="top">
+                      <div class="avatar">
+                        {photo ? <Image src={photo} alt={`Foto ${c.name}`} width={152} height={152} /> : <span aria-hidden="true">{c.short[0]}</span>}
+                      </div>
+                      <div>
+                        <h3>{c.name}</h3>
+                        <p class="role">{c.role}</p>
+                      </div>
+                    </div>
+                    <div class="tags">
+                      {c.skills.map((x) => (
+                        <span>{x}</span>
+                      ))}
+                    </div>
+                    <a class="btn ghost" style="align-self:start;margin-top:8px" href={waLink(k)} target="_blank" rel="noopener">
+                      Chat dengan {c.short}
+                    </a>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
+        <ol class="steps">
+          {
+            steps.map(([t, d]) => (
+              <li>
+                <strong>{t}</strong>
+                <span>{d}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
 
     <Pricing />
 
-    <section id="kontak" class="cta-sec">
+    <section id="faq">
       <div class="wrap">
-        <h2 class="rv">Punya visi? Jadikan karya.</h2>
-        <p class="rv">Kirim brief singkat lewat WhatsApp. Kami balas dengan opsi paket yang cocok.</p>
-        <div class="links">
+        <div class="sec-head">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2 class="h2">Pertanyaan sebelum mulai</h2>
+          </div>
+        </div>
+        <div class="faq">
           {
-            links.map((l) => (
-              <a href={l.href} {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener" })}>
-                <strong>{l.label}</strong>
-                <span>{l.sub}</span>
+            faq.map(([q, a]) => (
+              <details>
+                <summary>{q}</summary>
+                <p>{a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak" class="close dark">
+      <div class="wrap">
+        <h2>Punya visi? <em>Jadikan karya.</em></h2>
+        <p class="lead">Kirim brief singkat lewat WhatsApp. Kami balas dengan opsi paket dan harga yang cocok.</p>
+        <div class="cta">
+          {
+            contactKeys.map((k, i) => (
+              <a class:list={["btn", { ghost: i > 0 }]} href={waLink(k)} target="_blank" rel="noopener">
+                Chat {contacts[k].short} · {k === "dev" ? "website" : "konten"}
               </a>
             ))
           }
+        </div>
+        <div class="other">
+          <a class="link" href={`https://instagram.com/${instagram}`} target="_blank" rel="noopener">Instagram @{instagram}</a>
+          <a class="link" href={`mailto:${email}`}>{email}</a>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
+  <footer class="site-foot">
     <div class="wrap">
-      <div>© {new Date().getFullYear()} VisiLab. Code, create, capture.</div>
-      <div>Technology · Creative · Visual</div>
+      <div>© {new Date().getFullYear()} VisiLab. Dari visi menjadi karya digital.</div>
+      <div>Website · Desain · Video · Foto</div>
     </div>
   </footer>
 
-  <dialog id="pick">
+  <div class="mbar off" id="mbar">
+    <a class="btn" href="#kontak" data-wa-pick="">Konsultasi via WhatsApp</a>
+  </div>
+
+  <dialog id="pick" aria-labelledby="pick-title">
     <div class="pick-in">
-      <h3>Mau chat dengan siapa?</h3>
+      <h2 id="pick-title">Mau chat dengan siapa?</h2>
       <div id="pick-list">
         {
           contactKeys.map((k) => (

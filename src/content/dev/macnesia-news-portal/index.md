@@ -1,10 +1,10 @@
 ---
 title: "Macnesia — News Portal"
 category: "Web"
-label: "Professional Project"
+label: "Proyek klien"
 tags: ["Laravel", "MySQL", "Content Management"]
 image: ./cover.png
 order: 30
 ---
 
-A dynamic news platform built with Laravel and MySQL, featuring cookie-based user preference tracking, interactive articles, and a community-driven commenting system.
+Portal berita dengan Laravel dan MySQL: preferensi pembaca lewat cookie, artikel interaktif, dan kolom komentar.

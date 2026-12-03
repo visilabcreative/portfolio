@@ -22,7 +22,7 @@ Deploy: Vercel mendeteksi Astro otomatis (build `npm run build`, output `dist`).
 | Paket harga | `src/content/bundles/*.yaml` |
 | Layanan satuan & tabel harga | `src/content/services/*.yaml` |
 | Kontak WA, email, Instagram, daftar kategori | `src/data/site.ts` |
-| Teks hero, layanan, kontak | `src/pages/index.astro` |
+| Teks hero, layanan, FAQ, kontak | `src/pages/index.astro` |
 | Gaya / warna | `src/styles/global.css` |
 
 ## Menambah project
@@ -34,6 +34,17 @@ Deploy: Vercel mendeteksi Astro otomatis (build `npm run build`, output `dist`).
 
 Urutan tampil diatur oleh `order` (makin kecil makin depan). Folder berawalan `_` tidak ditampilkan.
 Kalau ada salah isi (kategori salah ketik, gambar tidak ada, link tidak valid), `npm run dev` / `npm run build` langsung memberi tahu file dan field yang salah.
+
+Tampilkan di tempat khusus (opsional, field `showcase`):
+- `showcase: hero` — tampil besar di bingkai hero (satu project saja).
+- `showcase: osborn` — masuk studi kasus Osborn.
+Project dengan `showcase` tidak diulang di grid "Karya pilihan lainnya".
+
+Foto tim: taruh `src/assets/team/dev.jpg` (Hasan) dan `src/assets/team/creative.jpg` (Kevin), format persegi. Tanpa file itu, yang tampil inisial.
+
+Teks hero, layanan, langkah kerja, dan FAQ ada di bagian atas `src/pages/index.astro`. FAQ otomatis ikut ke data terstruktur Google.
+
+Gambar share (`public/og-image.png`, 1200×630) dan ikon (`public/apple-touch-icon.png`) dibuat dari screenshot. Ganti kalau hero berubah.
 
 Kategori baru: tambahkan di `devCategories` / `creativeCategories` dalam `src/data/site.ts`.
 

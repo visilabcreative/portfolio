@@ -4,66 +4,34 @@ import { render, type CollectionEntry } from "astro:content";
 
 interface Props {
   entry: CollectionEntry<"dev" | "creative">;
-  kind: "dev" | "creative";
-  index: number;
+  group: "web" | "konten";
 }
-const { entry, kind, index: i } = Astro.props;
+const { entry, group } = Astro.props;
 const it = entry.data;
 const { Content } = await render(entry);
-
-// Thumbnail dekoratif bila project belum punya gambar.
-const devLines = Array.from({ length: 8 }, (_, k) => ({
-  x: 14 + (k % 3) * 10,
-  y: 12 + k * 10,
-  w: 30 + ((i * 37 + k * 53) % 90),
-  hi: k === (i % 6) + 1,
-}));
-const dotX = [128, 30, 122, 36][i % 4];
-const dotY = [24, 74, 76, 26][i % 4];
+const Tag = it.link ? "a" : "article";
+const linkAttrs = it.link ? { href: it.link, target: "_blank", rel: "noopener" } : {};
 ---
 
-<article class="card rv" data-category={it.category} style={`--d:${i * 0.08}s`}>
-  {
-    kind === "dev" && (
-      <div class="bar">
-        <i />
-        <i />
-        <i />
-        <em>visilab.id/{it.category.toLowerCase().replace(/\W+/g, "-")}</em>
-      </div>
-    )
-  }
+<Tag class="card" data-group={group} {...linkAttrs}>
   <div class="thumb">
     {
       it.image ? (
-        <Image src={it.image} alt={it.title} widths={[400, 800]} sizes="(max-width: 640px) 100vw, 380px" />
-      ) : kind === "dev" ? (
-        <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          {devLines.map((l) => (
-            <rect x={l.x} y={l.y} width={l.w} height="4" rx="2" fill={l.hi ? "#3D5AFE" : "#F1F2F4"} opacity={l.hi ? 1 : 0.16} />
-          ))}
-        </svg>
+        <Image src={it.image} alt={it.title} widths={[400, 800]} sizes="(max-width: 680px) 100vw, (max-width: 960px) 50vw, 380px" />
       ) : (
-        <>
-          <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <rect width="160" height="100" fill="#1b1e26" />
-            <polygon points="58,26 70,26 80,46 90,26 102,26 80,68" fill="none" stroke="#F1F2F4" stroke-opacity=".25" stroke-width="1.5" />
-            <circle cx={dotX} cy={dotY} r="6" fill="#3D5AFE" />
-          </svg>
-          <div class="vf" />
-          <div class="hud a"><span class="rec">●</span> REC</div>
-          <div class="hud b">00:00:{String(8 + i * 4).padStart(2, "0")}:08</div>
-        </>
+        <svg viewBox="0 0 48 48" width="64" style="margin:auto;position:absolute;inset:0" aria-hidden="true">
+          <polygon fill="#F1F2F4" opacity=".3" points="11,14 19,14 24,25 29,14 37,14 24,37" />
+          <polygon fill="#3D5AFE" points="19.8,29.5 28.2,29.5 24,37" />
+        </svg>
       )
     }
     {it.label && <span class="badge">{it.label}</span>}
   </div>
-  <div class="body">
+  <div class="pad">
+    <span class="meta">{it.category}</span>
     <h3>{it.title}</h3>
     <Content />
-    <div class="tags">
-      {[it.category, ...it.tags].map((t) => <span>{t}</span>)}
-    </div>
-    {it.link && <a class="more" href={it.link} target="_blank" rel="noopener">Lihat proyek</a>}
+    <div class="tags">{it.tags.map((t) => <span>{t}</span>)}</div>
+    {it.link && <span class="link" style="align-self:start">Buka proyek ↗</span>}
   </div>
-</article>
+</Tag>

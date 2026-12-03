@@ -1,10 +1,11 @@
 ---
 title: "Osborn Rental — Admin Dashboard"
 category: "Web"
-label: "Professional Project"
+label: "Proyek klien"
 tags: ["React", "NestJS", "Fleet Management"]
 image: ./cover.png
 order: 40
+showcase: osborn
 ---
 
-A comprehensive fleet management dashboard built with React and NestJS, featuring automated booking logs, dynamic pricing, and vehicle inspection photo uploads to streamline rental operations.
+Dashboard armada dengan React dan NestJS: log pemesanan otomatis, harga dinamis, dan unggah foto inspeksi kendaraan.

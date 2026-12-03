@@ -1,10 +1,10 @@
 ---
 title: "Pertamina Enduro — Product Campaign Design"
-category: "Design"
-label: "Freelance Project"
+category: "Desain"
+label: "Proyek lepas"
 tags: ["Campaign", "Infographic", "Product Design"]
 image: ./cover.png
 order: 60
 ---
 
-Campaign visuals for the Enduro lubricant range, including Matic and 4T series, synthetic vs mineral oil education, and vehicle oil selection guides.
+Visual kampanye pelumas Enduro: seri Matic dan 4T, edukasi oli sintetis vs mineral, dan panduan memilih oli.

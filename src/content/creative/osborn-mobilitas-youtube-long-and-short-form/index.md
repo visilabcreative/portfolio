@@ -1,10 +1,11 @@
 ---
 title: "Osborn Mobilitas — YouTube Long & Short Form"
 category: "Video"
-label: "Professional Project"
+label: "Proyek klien"
 tags: ["YouTube", "Long Form", "Video Editing"]
 image: ./cover.jpg
 order: 30
+showcase: osborn
 ---
 
-Handled editing for long-form and short-form videos on the brand's YouTube channel.
+Editing video panjang dan pendek untuk kanal YouTube.

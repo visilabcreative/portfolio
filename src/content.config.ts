@@ -16,6 +16,8 @@ const projects = (dir: string, categories: readonly [string, ...string[]]) =>
         image: image().optional(),
         link: z.url().optional(),
         order: z.number().default(100),
+        // hero = tampil besar di hero; osborn = masuk studi kasus. Keduanya tidak diulang di grid karya.
+        showcase: z.enum(["hero", "osborn"]).optional(),
       }),
   });
 
@@ -24,6 +26,8 @@ const bundles = defineCollection({
   schema: z.object({
     name: z.string(),
     price: z.string(),
+    tagline: z.string().optional(),
+    description: z.string().optional(),
     featured: z.boolean().default(false),
     contact: z.enum(contactKeys).optional(),
     order: z.number().default(100),

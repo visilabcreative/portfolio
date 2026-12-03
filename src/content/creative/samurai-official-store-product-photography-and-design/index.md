@@ -1,10 +1,10 @@
 ---
 title: "Samurai Official Store — Product Photography & Design"
-category: "Photo"
-label: "Professional Project"
+category: "Foto"
+label: "Proyek klien"
 tags: ["Product Photo", "Instagram", "Online Store"]
 image: ./cover.jpg
 order: 40
 ---
 
-Product photography and design for Instagram, plus TikTok and YouTube channel visuals for an online store.
+Foto produk dan desain untuk Instagram, plus visual kanal TikTok dan YouTube sebuah toko online.

@@ -1,5 +1,6 @@
 name: "Launch Package"
 price: "Rp1.890.000"
+description: "Landing page responsif dan paket konten media sosial untuk peluncuran produk atau jasa, cocok untuk UMKM."
 order: 10
 items:
   - "Landing page responsif"
